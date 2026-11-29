@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Github, Linkedin, FileText } from 'lucide-react';
+import siteConfig from '@/lib/siteConfig';
 import { toast } from 'sonner';
 
 const ContactSection: React.FC = () => {
@@ -121,7 +122,7 @@ const ContactSection: React.FC = () => {
               
               <div className="flex space-x-6 mb-6">
                 <a 
-                  href="https://github.com/mhdafrith" 
+                  href={siteConfig.socials.github} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="p-3 border border-dark-200 rounded-full hover:border-white/40 transition-all hover:scale-110 group"
@@ -130,16 +131,17 @@ const ContactSection: React.FC = () => {
                 </a>
                 
                 <a 
-                  href="https://twitter.com/" 
+                  href={siteConfig.resume} 
                   target="_blank" 
                   rel="noopener noreferrer" 
+                  aria-label="Resume"
                   className="p-3 border border-dark-200 rounded-full hover:border-white/40 transition-all hover:scale-110 group"
                 >
-                  <Twitter className="w-5 h-5 group-hover:text-white transition-colors" />
+                  <FileText className="w-5 h-5 group-hover:text-white transition-colors" />
                 </a>
                 
                 <a 
-                  href="https://linkedin.com/in/mohamedafrith" 
+                  href={siteConfig.socials.linkedin} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="p-3 border border-dark-200 rounded-full hover:border-white/40 transition-all hover:scale-110 group"
@@ -151,10 +153,10 @@ const ContactSection: React.FC = () => {
               <div className="text-center relative z-10">
                 <p className="text-white/70 mb-1">Or email me at:</p>
                 <a 
-                  href="mailto:mafrith007@gmail.com" 
+                  href={`mailto:${siteConfig.email}`} 
                   className="text-white hover:underline hover:text-white/90 transition-colors"
                 >
-                  mafrith007@gmail.com
+                  {siteConfig.email}
                 </a>
               </div>
             </div>

@@ -1,48 +1,6 @@
-// import React from "react";
-
-// const ProjectDemos: React.FC = () => {
-//   return (
-//     <section
-//       id="project-demos"
-//       className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black via-gray-900 to-black text-white px-4 py-16"
-//     >
-//       <h2 className="text-4xl font-bold mb-10 text-center">
-//         🎥 Project Demo Videos
-//       </h2>
-
-//       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 w-full max-w-6xl">
-//         {/* ✅ Loom Video 1 */}
-//         <div className="bg-gray-800 p-4 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300">
-//           <iframe
-//             src="https://www.loom.com/embed/67edd2870660465895dce4fde7726eb3"
-//             frameBorder="0"
-//             allowFullScreen
-//             className="rounded-xl w-full aspect-video"
-//           ></iframe>
-//           <h3 className="mt-3 text-lg font-semibold text-center">
-//             Universal Document Classifier & Extractor
-//           </h3>
-//         </div>
-
-//         {/* ✅ Loom Video 2 */}
-//         <div className="bg-gray-800 p-4 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300">
-//           <iframe
-//             src="https://www.loom.com/embed/5e8a541d0954405f9589c2ae2aedfb3b"
-//             frameBorder="0"
-//             allowFullScreen
-//             className="rounded-xl w-full aspect-video"
-//           ></iframe>
-//           <h3 className="mt-3 text-lg font-semibold text-center">
-//             Document Parsing Automation Workflow
-//           </h3>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default ProjectDemos;
 import React from "react";
+import { motion } from "framer-motion";
+import { Clapperboard } from "lucide-react";
 
 interface ProjectDemo {
   title: string;
@@ -52,45 +10,58 @@ interface ProjectDemo {
 const projectDemos: ProjectDemo[] = [
   {
     title: "My Pocket Friendly Personal Info AI",
-    videoUrl: "https://www.loom.com/embed/736aa650e20e458fb298ff28b9faf6e7", // Replace with your Loom embed URL
+    videoUrl: "https://www.loom.com/embed/736aa650e20e458fb298ff28b9faf6e7",
   },
   {
     title: "Universal Document Classifier & Extractor SOP",
-    videoUrl: "https://www.loom.com/embed/67edd2870660465895dce4fde7726eb3", // Replace with your Loom embed URL
+    videoUrl: "https://www.loom.com/embed/67edd2870660465895dce4fde7726eb3",
   },
   {
     title: "Universal Document Classifier & Extractor SOP Part-2",
-    videoUrl: "https://www.loom.com/embed/5e8a541d0954405f9589c2ae2aedfb3b", // Replace with your Loom embed URL
+    videoUrl: "https://www.loom.com/embed/5e8a541d0954405f9589c2ae2aedfb3b",
   },
-  
 ];
 
 const ProjectDemoSection: React.FC = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-900 to-black text-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-12 text-center">
-          🎥 Project Demo Videos
-        </h2>
+    <section id="demos" className="py-24 px-4 md:px-6">
+      <div className="max-w-6xl mx-auto">
+        <p className="font-mono text-xs tracking-[0.25em] uppercase text-white/45 mb-3 inline-flex items-center gap-2">
+          <Clapperboard className="w-3.5 h-3.5" /> Demos
+        </p>
+        <motion.h2
+          className="section-heading-premium"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          Project <span className="font-light">demo videos</span>
+        </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 justify-center">
-          {projectDemos.map((demo, index) => (
-            <div
-              key={index}
-              className="rounded-2xl shadow-lg overflow-hidden bg-gray-800 hover:scale-105 transform transition-all duration-300"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {projectDemos.map((demo, i) => (
+            <motion.div
+              key={demo.videoUrl}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="glow-card flex flex-col"
             >
-              <div className="aspect-video w-full">
+              <div className="aspect-video w-full bg-white/[0.03]">
                 <iframe
                   src={demo.videoUrl}
-                  frameBorder="0"
+                  title={demo.title}
+                  loading="lazy"
                   allowFullScreen
-                  className="w-full h-full"
+                  className="w-full h-full border-0"
                 ></iframe>
               </div>
-              <div className="p-5 text-center bg-gray-900">
-                <h3 className="text-xl font-semibold">{demo.title}</h3>
+              <div className="p-4 border-t border-white/10">
+                <h3 className="text-sm font-semibold text-white leading-snug">{demo.title}</h3>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

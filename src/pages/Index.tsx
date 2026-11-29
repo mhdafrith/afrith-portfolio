@@ -2,11 +2,12 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import HeroSection from '@/components/HeroSection';
 import WorkExperience from '@/components/WorkExperience';
+import AwardsSection from '@/components/AwardsSection';
 import TechMarquee from '@/components/TechMarquee';
 import ProjectsSection from '@/components/ProjectsSection';
 import EducationTimeline from '@/components/EducationTimeline';
 import ContactSection from '@/components/ContactSection';
-import ProjectDemos from '@/components/ProjectDemos'; // ✅ added
+import ProjectDemos from '@/components/ProjectDemos';
 
 const Index: React.FC = () => {
   return (
@@ -41,27 +42,24 @@ const Index: React.FC = () => {
         {/* Header */}
         <header className="fixed w-full top-0 z-50 bg-dark/80 backdrop-blur-md border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 className="text-xl font-bold italic">Mohamed Afrith</h1>
-            <nav className="hidden md:block">
-              <ul className="flex space-x-8">
-                <li>
-                  <a href="#projects" className="hover:text-white transition-colors relative group">
-                    Projects
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white/30 group-hover:w-full transition-all duration-300"></span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-white transition-colors relative group">
-                    Contact
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white/30 group-hover:w-full transition-all duration-300"></span>
-                  </a>
-                </li>
-                <li>
-                  <a href="/resume.pdf" className="cta-button-premium text-sm px-4 py-1">
-                    Resume
-                  </a>
-                </li>
+            <a href="#about" className="text-xl font-bold italic">Mohamed Afrith</a>
+            <nav className="flex items-center gap-6">
+              <ul className="hidden md:flex items-center gap-6 font-mono text-xs tracking-widest uppercase text-white/60">
+                {[
+                  ["Awards", "#awards"],
+                  ["Experience", "#experience"],
+                  ["Projects", "#projects"],
+                  ["Education", "#education"],
+                  ["Contact", "#contact"],
+                ].map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} className="hover:text-white transition-colors">{label}</a>
+                  </li>
+                ))}
               </ul>
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="cta-button-premium text-sm px-4 py-1">
+                Resume
+              </a>
             </nav>
           </div>
         </header>
@@ -70,14 +68,10 @@ const Index: React.FC = () => {
         <main className="pt-16 relative z-10">
           <HeroSection />
           <TechMarquee />
-          
-          {/* 🎥 Project Demo Videos Section (added before Featured Projects) */}
-          <ProjectDemos />
-
-          {/* Featured Projects Section */}
-          <ProjectsSection />
-          
+          <AwardsSection />
           <WorkExperience />
+          <ProjectsSection />
+          <ProjectDemos />
           <EducationTimeline />
           <ContactSection />
         </main>
